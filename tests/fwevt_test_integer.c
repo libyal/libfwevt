@@ -45,10 +45,12 @@ int fwevt_test_integer_copy_from_utf16_stream(
 {
 	uint8_t utf16_stream1[ 10 ] = {
 		'1', 0, '2', 0, '3', 0, '4', 0, 0, 0 };
+	uint8_t utf16_stream2[ 2 ]  = {
+		'5', 0 };
 
-	libcerror_error_t *error = NULL;
-	uint64_t integer_value   = 0;
-	int result               = 0;
+	libcerror_error_t *error    = NULL;
+	uint64_t integer_value      = 0;
+	int result                  = 0;
 
 	/* Test regular cases
 	 */
@@ -67,6 +69,28 @@ int fwevt_test_integer_copy_from_utf16_stream(
 	 "integer_value",
 	 integer_value,
 	 (uint64_t) 1234 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test non-NUL terminated 2-byte UTF-16 stream
+	 */
+	result = libfwevt_integer_copy_from_utf16_stream(
+	          &integer_value,
+	          utf16_stream2,
+	          2,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) 5 );
 
 	FWEVT_TEST_ASSERT_IS_NULL(
 	 "error",

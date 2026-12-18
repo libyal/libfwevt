@@ -77,7 +77,7 @@ int libfwevt_error_sprint(
  */
 int libfwevt_error_backtrace_fprint(
      libfwevt_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

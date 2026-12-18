@@ -121,18 +121,6 @@ int libfwevt_integer_copy_from_utf16_stream(
 		safe_integer_value *= 10;
 		safe_integer_value += digit - (uint8_t) '0';
 	}
-	if( ( utf16_stream[ utf16_stream_offset ] != 0 )
-	 || ( utf16_stream[ utf16_stream_offset + 1 ] != 0 ) )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported integer string.",
-		 function );
-
-		return( -1 );
-	}
 	*integer_value = safe_integer_value;
 
 	return( 1 );

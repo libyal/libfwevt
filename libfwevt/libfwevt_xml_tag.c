@@ -2258,7 +2258,14 @@ int libfwevt_xml_tag_get_utf8_xml_string_size(
 				 *   attribute value formatted as a string
 				 *   1 x '"' character
 				 */
-				safe_utf8_string_size += string_size;
+				if( string_size > 0 )
+				{
+					safe_utf8_string_size += string_size;
+				}
+				else
+				{
+					safe_utf8_string_size += 1;
+				}
 			}
 		}
 		if( internal_xml_tag->value != NULL )
@@ -3299,7 +3306,14 @@ int libfwevt_xml_tag_get_utf16_xml_string_size(
 				 *   attribute value formatted as a string
 				 *   1 x '"' character
 				 */
-				safe_utf16_string_size += string_size;
+				if( string_size > 0 )
+				{
+					safe_utf16_string_size += string_size;
+				}
+				else
+				{
+					safe_utf16_string_size += 1;
+				}
 			}
 		}
 		if( internal_xml_tag->value != NULL )
