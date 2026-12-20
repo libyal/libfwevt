@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libfwevt],
-  [20261218],
+  [20261220],
   [https://github.com/libyal/libfwevt/issues])
 
 AC_CONFIG_SRCDIR(
